@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-pitch p-5 mb-5 shadow">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge bg-light text-success fw-semibold mb-3 px-3 py-2">
+                Plataforma Multi-Sucursal de Complejos Deportivos
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+                Tu cancha lista cuando tu equipo quiere jugar
+            </h1>
+            <p class="lead text-white-50 mb-4">
+                Consulta horarios en tiempo real, reserva tu espacio deportivo en segundos, gestiona tus pagos en línea y recibe confirmación inmediata en nuestras distintas sedes.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{% url 'login' %}" class="btn btn-light text-success fw-bold btn-lg px-4">
+                    Iniciar Sesión para Reservar
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4">
+                    Registrarme Gratis
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5 text-center">
+            <svg width="100%" height="230" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="300" height="190" rx="16" fill="#059669" stroke="#ECFDF5" stroke-width="4"/>
+                <line x1="160" y1="10" x2="160" y2="200" stroke="#ECFDF5" stroke-width="3"/>
+                <circle cx="160" cy="105" r="32" stroke="#ECFDF5" stroke-width="3"/>
+                <circle cx="160" cy="105" r="4" fill="#ECFDF5"/>
+                <rect x="10" y="55" width="44" height="100" stroke="#ECFDF5" stroke-width="3"/>
+                <rect x="266" y="55" width="44" height="100" stroke="#ECFDF5" stroke-width="3"/>
+                <rect x="10" y="78" width="18" height="54" stroke="#ECFDF5" stroke-width="2.5"/>
+                <rect x="292" y="78" width="18" height="54" stroke="#ECFDF5" stroke-width="2.5"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card card-modern h-100 p-4">
+            <h5 class="fw-bold text-success mb-2">Disponibilidad en Tiempo Real</h5>
+            <p class="text-muted mb-0">
+                Visualiza únicamente los bloques horarios libres por sucursal y cancha sin riesgo de cruces o dobles reservas.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-modern h-100 p-4">
+            <h5 class="fw-bold text-success mb-2">Pagos Flexibles y Seguros</h5>
+            <p class="text-muted mb-0">
+                Abona o liquida tu reserva en línea con tarjeta o transferencia, o realiza el pago directamente en la sucursal.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-modern h-100 p-4">
+            <h5 class="fw-bold text-success mb-2">Control Total en "Mis Reservas"</h5>
+            <p class="text-muted mb-0">
+                Revisa tus estados, saldos pendientes y gestiona cancelaciones anticipadas con al menos 3 días de antelación.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

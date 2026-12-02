@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% include 'reservas/_admin_nav.html' %}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card card-modern mb-4">
+            <div class="card-header bg-dark text-white fw-bold">Registrar Nueva Empresa</div>
+            <div class="card-body">
+                <form method="POST" action="{% url 'crear_empresa' %}">
+                    {% csrf_token %}
+                    <div class="mb-2"><label class="form-label">Nombre Fiscal *</label><input type="text" name="nombre_fiscal" class="form-control" required></div>
+                    <div class="mb-2"><label class="form-label">RTN / NIT *</label><input type="text" name="rtn_nit" class="form-control" required></div>
+                    <div class="mb-3"><label class="form-label">Correo Contacto *</label><input type="email" name="correo_contacto" class="form-control" required></div>
+                    <button type="submit" class="btn btn-dark w-100">Guardar Empresa</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card card-modern">
+            <div class="card-header bg-dark text-white fw-bold">Registrar Nueva Sucursal</div>
+            <div class="card-body">
+                <form method="POST" action="{% url 'crear_sucursal' %}">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <label class="form-label">Empresa *</label>
+                        <select name="id_empresa" class="form-select" required>
+                            {% for emp in empresas %}<option value="{{ emp.id_empresa }}">{{ emp.nombre_fiscal }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-2"><label class="form-label">Nombre de Sucursal *</label><input type="text" name="nombre_sucursal" class="form-control" required></div>
+                    <div class="mb-2"><label class="form-label">Teléfono *</label><input type="text" name="telefono" class="form-control" required></div>
+                    <div class="mb-3"><label class="form-label">Dirección *</label><input type="text" name="direccion" class="form-control" required></div>
+                    <button type="submit" class="btn btn-dark w-100">Guardar Sucursal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card card-modern mb-4">
+            <div class="card-header bg-success text-white fw-bold">Empresas Registradas</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th>Empresa</th><th>RTN / NIT</th><th>Sucursales</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in empresas %}
+                        <tr>
+                            <td><strong>{{ emp.nombre_fiscal }}</strong><br><small class="text-muted">{{ emp.correo_contacto }}</small></td>
+                            <td>{{ emp.rtn_nit }}</td>
+                            <td><span class="badge bg-secondary">{{ emp.total_sucursales }}</span></td>
+                            <td>
+                                <form method="POST" action="{% url 'eliminar_empresa' emp.id_empresa %}" onsubmit="return confirm('¿Eliminar la empresa {{ emp.nombre_fiscal }}?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-modern">
+            <div class="card-header bg-secondary text-white fw-bold">Sucursales Activas</div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light"><tr><th>Sucursal</th><th>Empresa</th><th>Dirección</th><th>Teléfono</th></tr></thead>
+                    <tbody>
+                        {% for s in sucursales %}
+                        <tr>
+                            <td class="fw-semibold">{{ s.nombre_sucursal }}</td>
+                            <td>{{ s.nombre_fiscal }}</td>
+                            <td>{{ s.direccion }}</td>
+                            <td>{{ s.telefono }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

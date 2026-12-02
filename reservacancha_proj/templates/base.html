@@ -2,42 +2,95 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}ReservaCancha - Django + SQL Server{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaCancha — Gestión Deportiva</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            color: #1e293b;
+        }
+        .navbar-brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .card-modern {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        }
+        .hero-pitch {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+            color: #ffffff;
+            border-radius: 18px;
+        }
+    </style>
 </head>
-<body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{% url 'index' %}">ReservaCancha</a>
-        <div class="d-flex align-items-center gap-2">
-            <a href="{% url 'index' %}" class="btn btn-outline-light btn-sm">Canchas</a>
-            {% if request.session.usuario %}
-                {% if request.session.usuario.tipo == 'cliente' %}
-                    <a href="{% url 'mis_reservas' %}" class="btn btn-info btn-sm">Mis Reservas</a>
-                {% elif request.session.usuario.tipo == 'admin' %}
-                    <a href="{% url 'admin_panel' %}" class="btn btn-warning btn-sm">Panel Admin</a>
+        <a class="navbar-brand navbar-brand-logo" href="{% url 'index' %}">
+            <svg width="34" height="24" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="40" rx="5" fill="#10B981" stroke="#ECFDF5" stroke-width="2.5"/>
+                <line x1="32" y1="2" x2="32" y2="42" stroke="#ECFDF5" stroke-width="2"/>
+                <circle cx="32" cy="22" r="7" stroke="#ECFDF5" stroke-width="2"/>
+                <rect x="2" y="12" width="9" height="20" stroke="#ECFDF5" stroke-width="2"/>
+                <rect x="53" y="12" width="9" height="20" stroke="#ECFDF5" stroke-width="2"/>
+            </svg>
+            <span>ReservaCancha</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                {% if request.session.usuario %}
+                    {% if request.session.usuario.tipo == 'cliente' %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'reservar_cancha' %}">Reservar Cancha</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'mis_reservas' %}">Mis Reservas</a>
+                        </li>
+                    {% elif request.session.usuario.tipo == 'admin' %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'admin_panel' %}">Panel Administrativo</a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2">
+                            {{ request.session.usuario.nombre }} ({{ request.session.usuario.rol }})
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">Cerrar Sesión</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm px-3" href="{% url 'login' %}">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-success btn-sm px-3 fw-semibold" href="{% url 'register' %}">Crear Cuenta</a>
+                    </li>
                 {% endif %}
-                <span class="text-light small mx-2">
-                    {{ request.session.usuario.nombre }} ({{ request.session.usuario.rol }})
-                </span>
-                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Salir</a>
-            {% else %}
-                <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Iniciar Sesión</a>
-                <a href="{% url 'register' %}" class="btn btn-outline-info btn-sm">Registrarse</a>
-            {% endif %}
+            </ul>
         </div>
     </div>
 </nav>
 
-<div class="container">
+<div class="container py-4">
     {% if messages %}
         {% for message in messages %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
                 {{ message }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         {% endfor %}
     {% endif %}
+
     {% block content %}{% endblock %}
 </div>
 

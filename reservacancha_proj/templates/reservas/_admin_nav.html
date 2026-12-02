@@ -1,0 +1,36 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h3 class="fw-bold mb-1">Panel de Administración</h3>
+        <span class="badge bg-dark">
+            {% if es_super_admin %}Super Admin — Acceso Global{% else %}Admin Sucursal{% endif %}
+        </span>
+    </div>
+    <ul class="nav nav-pills gap-2">
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'reservas' %}active bg-success{% else %}bg-white text-dark border{% endif %}"
+               href="{% url 'admin_panel' %}">
+                Reservas y Pagos
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'canchas' %}active bg-success{% else %}bg-white text-dark border{% endif %}"
+               href="{% url 'admin_canchas' %}">
+                Canchas
+            </a>
+        </li>
+        {% if es_super_admin %}
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'empresas' %}active bg-success{% else %}bg-white text-dark border{% endif %}"
+               href="{% url 'admin_empresas' %}">
+                Empresas y Sucursales
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if seccion_activa == 'clientes' %}active bg-success{% else %}bg-white text-dark border{% endif %}"
+               href="{% url 'admin_clientes' %}">
+                Clientes
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
